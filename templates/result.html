@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Prediksi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+<body>
+  <div class="top-section">
+    <h1 class="title">Klasifikasi Batu Ginjal</h1>
+    <p class="subtitle">Proses Prediksi Anda Sudah Selesai.</p>
+  </div>
+
+  <div class="form-only-container result-container">
+      
+    
+    <!-- {% if label == 'Positif' %}
+      <img src="{{ url_for('static', filename='positive.png') }}" alt="Positive Kidney" class="result-image-positive">
+    {% else %}
+      <img src="{{ url_for('static', filename='negative.png') }}" alt="Negative Kidney" class="result-image-negative">
+    {% endif %}
+    <h2>Hasil Prediksi</h2>
+    <p class="prediction-label">{{ label }}</p>
+    
+    
+    <a href="/" class="back-button">Back</a> -->
+
+    {% if ood %}
+      <img src="{{ url_for('static', filename='invalid.png') }}" alt="Invalid Image" class="result-image-negative">
+      <h2 style="margin-bottom: 50px; margin-top: 0px;">Gambar Tidak Valid (Bukan USG)</h2>
+      
+      <a href="/" class="back-button">Back</a>
+    {% else %}
+      {% if label == 'Positif' %}
+        <img src="{{ url_for('static', filename='positive.png') }}" alt="Positive Kidney" class="result-image-positive">
+      {% else %}
+        <img src="{{ url_for('static', filename='negative.png') }}" alt="Negative Kidney" class="result-image-negative">
+      {% endif %}
+      <h2>Hasil Prediksi</h2>
+      <p class="prediction-label">{{ label }}</p>
+      <a href="/" class="back-button">Back</a>
+    {% endif %}
+
+  </div>
+
+  <footer class="footer">
+    swin transformers — Made with ❤️ by Black
+  </footer>
+</body>
+</html>

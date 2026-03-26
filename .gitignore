@@ -1,0 +1,26 @@
+# ===== MODEL WEIGHTS (simpan di HF Hub) =====
+*.pth
+
+# ===== PYTHON =====
+__pycache__/
+*.py[cod]
+*.pyc
+.ipynb_checkpoints/
+
+# ===== MACOS JUNK (banyak banget di project kamu) =====
+.DS_Store
+__MACOSX/
+._*
+
+# ===== JUPYTER NOTEBOOK =====
+*.ipynb
+
+# ===== TEST IMAGES (tidak perlu di repo) =====
+tes/Furnitur/
+tes/Hewan/
+tes/Medis/
+tes/Pemandangan/
+tes/Wajah/
+
+# ===== ARCHIVE =====
+*.zip

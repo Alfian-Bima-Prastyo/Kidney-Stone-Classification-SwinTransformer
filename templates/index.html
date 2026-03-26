@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Klasifikasi Batu Ginjal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+<body>
+  <div class="top-section">
+    <h1 class="title">Klasifikasi Batu Ginjal</h1>
+    <p class="subtitle">Unggah gambar USG ginjal, dan sistem AI kami akan segera mengklasifikasikannya untuk Anda.</p>
+  </div>
+
+  <div class="form-only-container">
+    <form action="/predict" method="POST" enctype="multipart/form-data" onsubmit="enableBeforeSubmit(); showLoading();">
+
+      <!-- Box Upload -->
+      <div class="upload-box" id="upload-box">
+        <!-- Tombol Back -->
+        <img src="https://cdn-icons-png.flaticon.com/512/271/271220.png" 
+             id="back-icon" class="back-icon" onclick="resetUpload()" style="display: none;" alt="Back">
+
+        <!-- Label Upload -->
+        <label for="file-input" id="upload-content" >
+          <img src="{{ url_for('static', filename='upload-icon.png') }}" class="upload-icon" alt="Upload Icon">
+          <p class="upload-title"><strong>Upload Gambar</strong></p>
+          <p class="note">Image size must be less than 2MB</p>
+        </label>
+
+        <!-- Preview -->
+        <img id="preview" class="preview-img" style="display: none;" />
+      </div>
+
+      <!-- Input file (name WAJIB 'image') -->
+      <input type="file" name="image" id="file-input" accept="image/*" onchange="previewImage(event)" required>
+
+      <button type="submit">Predict</button>
+      <div id="loading" class="loader-text" style="display:none;">Predicting...</div>
+    </form>
+  </div>
+
+  <footer class="footer">
+    swin transformers — Made with ❤️ by Black
+  </footer>
+
+  <!-- Script -->
+  <script>
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const preview = document.getElementById('preview');
+      const uploadContent = document.getElementById('upload-content');
+      const backIcon = document.getElementById('back-icon');
+      const fileInput = document.getElementById('file-input');
+
+      uploadContent.style.display = 'none';
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+      backIcon.style.display = 'block';
+
+      fileInput.disabled = true;  // Disable agar tidak bisa ganti sebelum klik back
+    }
+
+    function resetUpload() {
+      document.getElementById('preview').style.display = 'none';
+      document.getElementById('preview').src = "";
+      document.getElementById('upload-content').style.display = 'block';
+      document.getElementById('back-icon').style.display = 'none';
+      document.getElementById('file-input').value = "";
+      document.getElementById('file-input').disabled = false;
+    }
+
+    // Aktifkan kembali file input sebelum submit (agar Flask bisa baca)
+    function enableBeforeSubmit() {
+      document.getElementById('file-input').disabled = false;
+    }
+
+    function showLoading() {
+      document.getElementById('loading').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

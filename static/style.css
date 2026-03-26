@@ -1,0 +1,237 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to right, #dbe9f5, #eef5f9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #0a3d62;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.form-only-container {
+  background: #f8fbfd;
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Kotak upload */
+.upload-box {
+  position: relative;
+  border: 2px dashed #a4c2f4;
+  background-color: #f0f7ff;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 15px;
+  height: 220px;
+  overflow: hidden;
+}
+
+
+/* Label area upload */
+#upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;         /* Horizontal center */
+  justify-content: center;     /* Vertical center */
+  height: 100%;                /* Agar bisa vertikal tengah di box */
+  text-align: center;
+}
+
+
+.upload-icon {
+  width: 60px;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.upload-title {
+  font-size: 16px;
+  color: #222;
+  margin: 0;
+}
+
+.note {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* Preview gambar */
+.preview-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Ikon panah back */
+.back-icon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.back-icon:hover {
+  opacity: 1;
+}
+
+/* Input file disembunyikan */
+input[type="file"] {
+  display: none;
+}
+
+/* Tombol submit */
+button[type="submit"] {
+  padding: 10px 25px;
+  font-size: 16px;
+  color: white;
+  background: linear-gradient(to right, #006fe6, #004a99);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s;
+  margin-top: 20px;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(to right, #004a99, #002e66);
+  transform: translateY(-1px);
+}
+
+/* Loader text */
+.loader-text {
+  margin-top: 10px;
+  color: #555;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  padding-bottom: 15px;
+}
+
+/* Styling untuk result */
+.result-container {
+  text-align: center;
+}
+
+.prediction-label {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0a3d62;
+  margin: 20px 0;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 15px;
+  color: white;
+  background: linear-gradient(to right, #006fe6, #004a99);
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.back-button:hover {
+  background: linear-gradient(to right, #004a99, #002e66);
+  transform: translateY(-1px);
+}
+
+/* Efek smooth saat konten berubah */
+.upload-box {
+  transition: all 0.4s ease-in-out;
+}
+
+/* Hover effect untuk memberikan feedback visual */
+.upload-box:hover {
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.25);
+  transform: scale(1.01);
+}
+
+/* Smooth fade saat isi upload berganti */
+#upload-content, .preview-img {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Animasi masuk saat preview muncul */
+.preview-img {
+  animation: fadeInScale 0.4s ease forwards;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.upload-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  box-shadow: 0 0 0 rgba(33, 150, 243, 0.2);
+  opacity: 0;
+  transition: box-shadow 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.upload-box:hover::after {
+  box-shadow: 0 0 20px rgba(33, 150, 243, 0.2);
+  opacity: 1;
+}
+
+.result-image-positive {
+  max-width: 300px;
+  margin-right: 35px;
+  filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.1));
+}
+
+.result-image-negative {
+  max-width: 300px;
+  /* margin-bottom: 20px; */
+  filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.1));
+}
